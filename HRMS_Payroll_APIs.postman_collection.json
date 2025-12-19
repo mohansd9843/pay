@@ -1,0 +1,1089 @@
+{
+  "info": {
+    "name": "HRMS Payroll APIs",
+    "description": "Complete collection of HRMS Payroll APIs for testing",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Authentication",
+      "item": [
+        {
+          "name": "Login (Get Token)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"admin@hrms.com\",\n  \"password\": \"your_password\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8000/api/auth/login/",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8000",
+              "path": ["api", "auth", "login", ""]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "1. Allowances Management",
+      "item": [
+        {
+          "name": "CREATE - New Allowance",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"House Rent Allowance\",\n  \"description\": \"Monthly house rent assistance\",\n  \"amount\": 25000.00,\n  \"percentage\": false,\n  \"is_active\": true\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/allowances/",
+              "host": ["{{base_url}}"],
+              "path": ["allowances", ""]
+            }
+          }
+        },
+        {
+          "name": "LIST - All Allowances",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/allowances/",
+              "host": ["{{base_url}}"],
+              "path": ["allowances", ""]
+            }
+          }
+        },
+        {
+          "name": "GET - Specific Allowance",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/allowances/{{allowance_id}}/",
+              "host": ["{{base_url}}"],
+              "path": ["allowances", "{{allowance_id}}", ""]
+            }
+          }
+        },
+        {
+          "name": "UPDATE - Allowance",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"House Rent Allowance Updated\",\n  \"amount\": 30000.00\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/allowances/{{allowance_id}}/",
+              "host": ["{{base_url}}"],
+              "path": ["allowances", "{{allowance_id}}", ""]
+            }
+          }
+        },
+        {
+          "name": "DELETE - Allowance",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/allowances/{{allowance_id}}/",
+              "host": ["{{base_url}}"],
+              "path": ["allowances", "{{allowance_id}}", ""]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. Deductions Management",
+      "item": [
+        {
+          "name": "CREATE - New Deduction",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Provident Fund\",\n  \"description\": \"Employee provident fund contribution\",\n  \"amount\": 10000.00,\n  \"percentage\": false,\n  \"is_active\": true\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/deductions/",
+              "host": ["{{base_url}}"],
+              "path": ["deductions", ""]
+            }
+          }
+        },
+        {
+          "name": "LIST - All Deductions",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/deductions/",
+              "host": ["{{base_url}}"],
+              "path": ["deductions", ""]
+            }
+          }
+        },
+        {
+          "name": "GET - Specific Deduction",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/deductions/{{deduction_id}}/",
+              "host": ["{{base_url}}"],
+              "path": ["deductions", "{{deduction_id}}", ""]
+            }
+          }
+        },
+        {
+          "name": "UPDATE - Deduction",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Provident Fund Updated\",\n  \"amount\": 12000.00\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/deductions/{{deduction_id}}/",
+              "host": ["{{base_url}}"],
+              "path": ["deductions", "{{deduction_id}}", ""]
+            }
+          }
+        },
+        {
+          "name": "DELETE - Deduction",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/deductions/{{deduction_id}}/",
+              "host": ["{{base_url}}"],
+              "path": ["deductions", "{{deduction_id}}", ""]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. Salary Structures",
+      "item": [
+        {
+          "name": "CREATE - Salary Structure",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"employee\": 1,\n  \"basic_pay\": 100000.00,\n  \"allowance_ids\": [1, 2],\n  \"deduction_ids\": [1],\n  \"effective_from\": \"2025-01-01\",\n  \"effective_to\": null,\n  \"is_active\": true\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/salary-structures/",
+              "host": ["{{base_url}}"],
+              "path": ["salary-structures", ""]
+            }
+          }
+        },
+        {
+          "name": "LIST - All Salary Structures",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/salary-structures/",
+              "host": ["{{base_url}}"],
+              "path": ["salary-structures", ""]
+            }
+          }
+        },
+        {
+          "name": "GET - Specific Structure",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/salary-structures/{{salary_struct_id}}/",
+              "host": ["{{base_url}}"],
+              "path": ["salary-structures", "{{salary_struct_id}}", ""]
+            }
+          }
+        },
+        {
+          "name": "UPDATE - Salary Structure",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"basic_pay\": 120000.00,\n  \"allowance_ids\": [1, 2, 3]\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/salary-structures/{{salary_struct_id}}/",
+              "host": ["{{base_url}}"],
+              "path": ["salary-structures", "{{salary_struct_id}}", ""]
+            }
+          }
+        },
+        {
+          "name": "DELETE - Salary Structure",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/salary-structures/{{salary_struct_id}}/",
+              "host": ["{{base_url}}"],
+              "path": ["salary-structures", "{{salary_struct_id}}", ""]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "4. Payroll Calculations",
+      "item": [
+        {
+          "name": "Payroll Preview",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/calculation/preview/?employee_id={{employee_id}}&month=2025-12-01",
+              "host": ["{{base_url}}"],
+              "path": ["calculation", "preview", ""],
+              "query": [
+                {
+                  "key": "employee_id",
+                  "value": "{{employee_id}}"
+                },
+                {
+                  "key": "month",
+                  "value": "2025-12-01"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Calculate Payroll",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"payroll_run_id\": 1,\n  \"employee_ids\": [1, 2, 3]\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/calculate/",
+              "host": ["{{base_url}}"],
+              "path": ["calculate", ""]
+            }
+          }
+        },
+        {
+          "name": "Apply Allowances",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"payslip_id\": 1,\n  \"allowances\": [\n    {\n      \"allowance_id\": 1,\n      \"amount\": 25000.00\n    },\n    {\n      \"allowance_id\": 2,\n      \"amount\": 5000.00\n    }\n  ]\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/apply-allowances/",
+              "host": ["{{base_url}}"],
+              "path": ["apply-allowances", ""]
+            }
+          }
+        },
+        {
+          "name": "Apply Deductions",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"payslip_id\": 1,\n  \"deductions\": [\n    {\n      \"deduction_id\": 1,\n      \"amount\": 10000.00\n    }\n  ]\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/apply-deductions/",
+              "host": ["{{base_url}}"],
+              "path": ["apply-deductions", ""]
+            }
+          }
+        },
+        {
+          "name": "Calculate Tax",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"gross_salary\": 130000.00,\n  \"employee_id\": 1,\n  \"month\": \"2025-12-01\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/tax-calculate/",
+              "host": ["{{base_url}}"],
+              "path": ["tax-calculate", ""]
+            }
+          }
+        },
+        {
+          "name": "Calculate Overtime",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"payslip_id\": 1,\n  \"overtime_hours\": 10,\n  \"hourly_rate\": 500.00,\n  \"monthly_hours\": 208\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/overtime/",
+              "host": ["{{base_url}}"],
+              "path": ["overtime", ""]
+            }
+          }
+        },
+        {
+          "name": "Calculate Bonuses",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"payslip_id\": 1,\n  \"bonus_amount\": 15000.00,\n  \"bonus_type\": \"performance\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/bonuses/",
+              "host": ["{{base_url}}"],
+              "path": ["bonuses", ""]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "5. Payroll Runs",
+      "item": [
+        {
+          "name": "Create Draft Payroll Run",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"month\": \"2025-12-01\",\n  \"status\": \"draft\",\n  \"notes\": \"December 2025 payroll\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/run-draft/",
+              "host": ["{{base_url}}"],
+              "path": ["run-draft", ""]
+            }
+          }
+        },
+        {
+          "name": "List Payroll Runs",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/run-list/",
+              "host": ["{{base_url}}"],
+              "path": ["run-list", ""]
+            }
+          }
+        },
+        {
+          "name": "Test Single Employee Payroll",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"payroll_run_id\": 1,\n  \"employee_id\": 1\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/tests/single-employee/",
+              "host": ["{{base_url}}"],
+              "path": ["tests", "single-employee", ""]
+            }
+          }
+        },
+        {
+          "name": "Manual Adjustment",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"payslip_id\": 1,\n  \"adjustment_type\": \"allowance\",\n  \"description\": \"Performance bonus\",\n  \"amount\": 5000.00\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/manual-adjustment/",
+              "host": ["{{base_url}}"],
+              "path": ["manual-adjustment", ""]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "6. Payslips",
+      "item": [
+        {
+          "name": "Generate Payslips",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"payroll_run_id\": 1\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/payslips/generate/",
+              "host": ["{{base_url}}"],
+              "path": ["payslips", "generate", ""]
+            }
+          }
+        },
+        {
+          "name": "Get Specific Payslip",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/payslips/{{payslip_id}}/",
+              "host": ["{{base_url}}"],
+              "path": ["payslips", "{{payslip_id}}", ""]
+            }
+          }
+        },
+        {
+          "name": "Download Payslip PDF",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/payslips/{{payslip_id}}/download/",
+              "host": ["{{base_url}}"],
+              "path": ["payslips", "{{payslip_id}}", "download", ""]
+            }
+          }
+        },
+        {
+          "name": "Email Payslip",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"payslip_ids\": [1, 2, 3]\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/payslips/email/",
+              "host": ["{{base_url}}"],
+              "path": ["payslips", "email", ""]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "7. Tax Brackets",
+      "item": [
+        {
+          "name": "Create Tax Bracket",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"FY 2025-26 Tax Brackets\",\n  \"effective_from\": \"2025-04-01\",\n  \"effective_to\": \"2026-03-31\",\n  \"frequency\": \"yearly\",\n  \"tax_slabs\": [\n    {\n      \"min_range\": 0,\n      \"max_range\": 250000,\n      \"rate\": 0.0\n    },\n    {\n      \"min_range\": 250000,\n      \"max_range\": 500000,\n      \"rate\": 0.05\n    },\n    {\n      \"min_range\": 500000,\n      \"max_range\": 1000000,\n      \"rate\": 0.20\n    },\n    {\n      \"min_range\": 1000000,\n      \"max_range\": null,\n      \"rate\": 0.30\n    }\n  ],\n  \"is_active\": true\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/tax-brackets/",
+              "host": ["{{base_url}}"],
+              "path": ["tax-brackets", ""]
+            }
+          }
+        },
+        {
+          "name": "List Tax Brackets",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/tax-brackets/",
+              "host": ["{{base_url}}"],
+              "path": ["tax-brackets", ""]
+            }
+          }
+        },
+        {
+          "name": "Get Specific Tax Bracket",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/tax-brackets/{{tax_bracket_id}}/",
+              "host": ["{{base_url}}"],
+              "path": ["tax-brackets", "{{tax_bracket_id}}", ""]
+            }
+          }
+        },
+        {
+          "name": "Update Tax Bracket",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"effective_to\": \"2025-12-31\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/tax-brackets/{{tax_bracket_id}}/",
+              "host": ["{{base_url}}"],
+              "path": ["tax-brackets", "{{tax_bracket_id}}", ""]
+            }
+          }
+        },
+        {
+          "name": "Delete Tax Bracket",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/tax-brackets/{{tax_bracket_id}}/",
+              "host": ["{{base_url}}"],
+              "path": ["tax-brackets", "{{tax_bracket_id}}", ""]
+            }
+          }
+        },
+        {
+          "name": "Get Current Tax Bracket",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/tax-brackets/current/",
+              "host": ["{{base_url}}"],
+              "path": ["tax-brackets", "current", ""]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "8. Integrations",
+      "item": [
+        {
+          "name": "Attendance Integration",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/integrations/attendance/?employee_id={{employee_id}}&month=2025-12-01",
+              "host": ["{{base_url}}"],
+              "path": ["integrations", "attendance", ""],
+              "query": [
+                {
+                  "key": "employee_id",
+                  "value": "{{employee_id}}"
+                },
+                {
+                  "key": "month",
+                  "value": "2025-12-01"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Leave Integration",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/integrations/leave/?employee_id={{employee_id}}&month=2025-12-01",
+              "host": ["{{base_url}}"],
+              "path": ["integrations", "leave", ""],
+              "query": [
+                {
+                  "key": "employee_id",
+                  "value": "{{employee_id}}"
+                },
+                {
+                  "key": "month",
+                  "value": "2025-12-01"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Bank Export",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"payroll_run_id\": 1,\n  \"format\": \"neft\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/integrations/bank-export/",
+              "host": ["{{base_url}}"],
+              "path": ["integrations", "bank-export", ""]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "9. Reports",
+      "item": [
+        {
+          "name": "Payroll Summary Report",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/reports/payroll-summary/?month=2025-12-01",
+              "host": ["{{base_url}}"],
+              "path": ["reports", "payroll-summary", ""],
+              "query": [
+                {
+                  "key": "month",
+                  "value": "2025-12-01"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Tax Report",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/reports/tax/?from_date=2025-01-01&to_date=2025-12-31",
+              "host": ["{{base_url}}"],
+              "path": ["reports", "tax", ""],
+              "query": [
+                {
+                  "key": "from_date",
+                  "value": "2025-01-01"
+                },
+                {
+                  "key": "to_date",
+                  "value": "2025-12-31"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Audit Trail Report",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/reports/audit-trails/?payroll_run_id={{payroll_run_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["reports", "audit-trails", ""],
+              "query": [
+                {
+                  "key": "payroll_run_id",
+                  "value": "{{payroll_run_id}}"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "10. Roles & Permissions",
+      "item": [
+        {
+          "name": "List All Roles",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/roles/",
+              "host": ["{{base_url}}"],
+              "path": ["roles", ""]
+            }
+          }
+        },
+        {
+          "name": "Get Role Permissions",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/roles/{{role_id}}/permissions/",
+              "host": ["{{base_url}}"],
+              "path": ["roles", "{{role_id}}", "permissions", ""]
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:8000/api/payroll",
+      "type": "string"
+    },
+    {
+      "key": "token",
+      "value": "your_jwt_token_here",
+      "type": "string"
+    },
+    {
+      "key": "employee_id",
+      "value": "1",
+      "type": "number"
+    },
+    {
+      "key": "allowance_id",
+      "value": "1",
+      "type": "number"
+    },
+    {
+      "key": "deduction_id",
+      "value": "1",
+      "type": "number"
+    },
+    {
+      "key": "salary_struct_id",
+      "value": "1",
+      "type": "number"
+    },
+    {
+      "key": "payslip_id",
+      "value": "1",
+      "type": "number"
+    },
+    {
+      "key": "payroll_run_id",
+      "value": "1",
+      "type": "number"
+    }
+  ]
+}
